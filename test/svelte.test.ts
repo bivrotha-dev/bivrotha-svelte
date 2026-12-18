@@ -9,6 +9,7 @@ function fake() {
     flag: vi.fn(async () => "b"),
     features: vi.fn(async () => ({ "interest.travel": 0.9 })),
     recommend: vi.fn(async () => [{ id: "x", score: 1 }]),
+    lookalike: vi.fn(async () => ({ status: "ok", support: 64 })),
     consent: () => ({ analytics: "granted", personalization: "granted" }),
     on: (e: string, fn: (v: unknown) => void) => {
       subs[e] ??= new Set();
@@ -36,6 +37,8 @@ describe("bivrotha()", () => {
     expect(await last(bv.recommendations({ candidateIds: ["x"] }))).toEqual([
       { id: "x", score: 1 },
     ]);
+    expect(await last(bv.lookalike({ localHour: 9 }))).toEqual({ status: "ok", support: 64 });
+    expect(i.lookalike).toHaveBeenCalledWith({ localHour: 9 }, undefined);
     expect((await last(bv.consent())).analytics).toBe("granted");
     bv.destroy();
     expect(i.destroy).toHaveBeenCalled();

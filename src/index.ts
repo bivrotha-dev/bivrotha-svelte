@@ -1,9 +1,17 @@
 // @bivrotha/svelte: Svelte and SvelteKit bindings (WEB-11). The stores follow the Svelte store
 // contract, so `$flag` works in Svelte 4 and in Svelte 5 runes mode, with no Svelte dependency.
-import { createInstance, type FullOptions, type Instance, type RecommendOpts } from "@bivrotha/sdk";
+import {
+  createInstance,
+  type FullOptions,
+  type Instance,
+  type LookalikeContext,
+  type LookalikeOpts,
+  type RecommendOpts,
+} from "@bivrotha/sdk";
 import {
   consentStore,
   flagStore,
+  lookalikeStore,
   profileStore,
   type Readable,
   recommendationsStore,
@@ -17,12 +25,15 @@ export {
   type FeatureMap,
   type FullOptions,
   type Instance,
+  type LookalikeContext,
+  type LookalikeOpts,
   type RecItem,
   type RecommendOpts,
 } from "@bivrotha/sdk";
 export {
   consentStore,
   flagStore,
+  lookalikeStore,
   profileStore,
   type Readable,
   readable,
@@ -44,6 +55,7 @@ export function bivrotha(o: FullOptions | Instance) {
     flag: (key: string, fallback?: string): Readable<string> => flagStore(i, key, fallback),
     profile: (patterns?: string[]) => profileStore(i, patterns),
     recommendations: (r: RecommendOpts) => recommendationsStore(i, r),
+    lookalike: (context?: LookalikeContext, o?: LookalikeOpts) => lookalikeStore(i, context, o),
     consent: () => consentStore(i),
     /** `page_view` per path change from `page` (`$app/stores`); turn `autocapture.pageView` off. */
     trackPageViews: (location: Location) => trackPageViews(i, location),
