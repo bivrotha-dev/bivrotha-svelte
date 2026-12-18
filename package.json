@@ -1,6 +1,6 @@
 {
   "name": "@bivrotha/svelte",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "description": "Svelte and SvelteKit bindings for the Bivrotha browser SDK: flag, profile, recommendations and consent stores, page-view tracking",
   "repository": { "type": "git", "url": "git+https://github.com/bivrotha-dev/bivrotha-svelte.git" },
   "license": "Apache-2.0",
