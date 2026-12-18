@@ -11,7 +11,8 @@ function fake() {
     recommend: vi.fn(async () => [{ id: "x", score: 1 }]),
     consent: () => ({ analytics: "granted", personalization: "granted" }),
     on: (e: string, fn: (v: unknown) => void) => {
-      (subs[e] ??= new Set()).add(fn);
+      subs[e] ??= new Set();
+      subs[e].add(fn);
       return () => subs[e]?.delete(fn);
     },
   };
