@@ -20,13 +20,13 @@ npm install @bivrotha/svelte @bivrotha/sdk
 {#if $checkout === "b"}<NewCheckout />{:else}<Checkout />{/if}
 ```
 
-| Export                                | Returns                                                      |
-| ------------------------------------- | ------------------------------------------------------------ |
-| `bivrotha(options \| instance)`       | `{ instance, flag, profile, recommendations, consent, … }`   |
-| `flagStore(instance, key, fallback?)` | variant store, live with `pollMs`                            |
-| `profileStore(instance, patterns?)`   | profile features ({} without personalization consent)        |
-| `recommendationsStore(instance, o)`   | ranked `{ id, score }[]`                                     |
-| `consentStore(instance)`              | consent status per purpose                                   |
-| `trackPageViews(instance, location)`  | `page_view` per path change; returns the unsubscriber        |
+| Export                                | Returns                                                    |
+| ------------------------------------- | ---------------------------------------------------------- |
+| `bivrotha(options \| instance)`       | `{ instance, flag, profile, recommendations, consent, … }` |
+| `flagStore(instance, key, fallback?)` | variant store, live with `pollMs`                          |
+| `profileStore(instance, patterns?)`   | profile features ({} without personalization consent)      |
+| `recommendationsStore(instance, o)`   | ranked `{ id, score }[]`                                   |
+| `consentStore(instance)`              | consent status per purpose                                 |
+| `trackPageViews(instance, location)`  | `page_view` per path change; returns the unsubscriber      |
 
 On the server the instance is inert. See the SDK's `docs/frameworks.md`.

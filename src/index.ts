@@ -1,11 +1,6 @@
 // @bivrotha/svelte: Svelte and SvelteKit bindings (WEB-11). The stores follow the Svelte store
 // contract, so `$flag` works in Svelte 4 and in Svelte 5 runes mode, with no Svelte dependency.
-import {
-  createInstance,
-  type FullOptions,
-  type Instance,
-  type RecommendOpts,
-} from "@bivrotha/sdk";
+import { createInstance, type FullOptions, type Instance, type RecommendOpts } from "@bivrotha/sdk";
 import {
   consentStore,
   flagStore,
