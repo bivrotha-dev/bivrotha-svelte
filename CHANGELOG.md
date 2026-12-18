@@ -1,0 +1,9 @@
+# Changelog
+
+All notable changes to this SDK. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [semver](https://semver.org/) (see STABILITY.md).
+
+## [0.1.0] - 2026-12-17
+
+### Added
+
+- Svelte bindings for `@bivrotha/sdk`: `bivrotha(options | instance)` and the `flagStore`, `profileStore`, `recommendationsStore`, `consentStore` and `trackPageViews` stores (Svelte 4 and 5, SvelteKit).

@@ -1,0 +1,57 @@
+// @bivrotha/svelte: Svelte and SvelteKit bindings (WEB-11). The stores follow the Svelte store
+// contract, so `$flag` works in Svelte 4 and in Svelte 5 runes mode, with no Svelte dependency.
+import {
+  createInstance,
+  type FullOptions,
+  type Instance,
+  type RecommendOpts,
+} from "@bivrotha/sdk";
+import {
+  consentStore,
+  flagStore,
+  profileStore,
+  type Readable,
+  recommendationsStore,
+  trackPageViews,
+} from "@bivrotha/sdk/svelte";
+
+export {
+  type AnyEvents,
+  createInstance,
+  type EventMap,
+  type FeatureMap,
+  type FullOptions,
+  type Instance,
+  type RecItem,
+  type RecommendOpts,
+} from "@bivrotha/sdk";
+export {
+  consentStore,
+  flagStore,
+  profileStore,
+  type Readable,
+  readable,
+  recommendationsStore,
+  trackPageViews,
+} from "@bivrotha/sdk/svelte";
+
+type Location = Parameters<typeof trackPageViews>[1];
+
+/**
+ * One instance and its stores: `const bv = bivrotha({ propertyKey, consent })` (or pass an
+ * instance you made), then `const checkout = bv.flag("checkout")` and `$checkout` in markup.
+ * Create it in the browser (`onMount` or a `browser` guard); on the server it is inert.
+ */
+export function bivrotha(o: FullOptions | Instance) {
+  const i = "track" in o ? (o as Instance) : createInstance(o as FullOptions);
+  return {
+    instance: i,
+    flag: (key: string, fallback?: string): Readable<string> => flagStore(i, key, fallback),
+    profile: (patterns?: string[]) => profileStore(i, patterns),
+    recommendations: (r: RecommendOpts) => recommendationsStore(i, r),
+    consent: () => consentStore(i),
+    /** `page_view` per path change from `page` (`$app/stores`); turn `autocapture.pageView` off. */
+    trackPageViews: (location: Location) => trackPageViews(i, location),
+    destroy: () => i.destroy(),
+  };
+}

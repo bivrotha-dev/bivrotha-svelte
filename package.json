@@ -1,0 +1,27 @@
+{
+  "name": "@bivrotha/svelte",
+  "version": "0.1.0",
+  "description": "Svelte and SvelteKit bindings for the Bivrotha browser SDK: flag, profile, recommendations and consent stores, page-view tracking",
+  "repository": { "type": "git", "url": "git+https://github.com/bivrotha-dev/bivrotha-svelte.git" },
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "files": ["dist"],
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "lint": "biome ci .",
+    "test": "vitest run",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "@bivrotha/sdk": "workspace:^"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "catalog:",
+    "happy-dom": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}
