@@ -7,7 +7,7 @@ function fake() {
     track: vi.fn(),
     destroy: vi.fn(),
     flag: vi.fn(async () => "b"),
-    features: vi.fn(async () => ({ "interest.travel": 0.9 })),
+    features: vi.fn(async () => ({ "affinity:commerce.travel": 0.9 })),
     recommend: vi.fn(async () => [{ id: "x", score: 1 }]),
     lookalike: vi.fn(async () => ({ status: "ok", support: 64 })),
     lookalikeScore: vi.fn(async () => ({ score: 0.8, percentile: 90 })),
@@ -34,7 +34,7 @@ describe("bivrotha()", () => {
     const bv = bivrotha(i as unknown as Instance);
     expect(bv.instance).toBe(i);
     expect(await last(bv.flag("checkout"))).toBe("b");
-    expect(await last(bv.profile(["interest.*"]))).toEqual({ "interest.travel": 0.9 });
+    expect(await last(bv.profile(["affinity:*"]))).toEqual({ "affinity:commerce.travel": 0.9 });
     expect(await last(bv.recommendations({ candidateIds: ["x"] }))).toEqual([
       { id: "x", score: 1 },
     ]);
