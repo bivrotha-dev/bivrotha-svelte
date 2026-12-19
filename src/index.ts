@@ -2,6 +2,7 @@
 // contract, so `$flag` works in Svelte 4 and in Svelte 5 runes mode, with no Svelte dependency.
 import {
   createInstance,
+  type FlagKey,
   type FullOptions,
   type Instance,
   type LookalikeContext,
@@ -25,6 +26,7 @@ export {
   createInstance,
   type EventMap,
   type FeatureMap,
+  type FlagKey,
   type FullOptions,
   type Instance,
   type LookalikeContext,
@@ -57,7 +59,7 @@ export function bivrotha(o: FullOptions | Instance) {
   const i = "track" in o ? (o as Instance) : createInstance(o as FullOptions);
   return {
     instance: i,
-    flag: (key: string, fallback?: string): Readable<string> => flagStore(i, key, fallback),
+    flag: (key: FlagKey, fallback?: string): Readable<string> => flagStore(i, key, fallback),
     profile: (patterns?: string[]) => profileStore(i, patterns),
     recommendations: (r: RecommendOpts) => recommendationsStore(i, r),
     lookalike: (context?: LookalikeContext, o?: LookalikeOpts) => lookalikeStore(i, context, o),

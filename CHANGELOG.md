@@ -4,6 +4,11 @@ All notable changes to this SDK. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+### Added
+
+- `bivrotha(...).flag(key)` checks its key against `Register["flags"]` of `@bivrotha/sdk`
+  (`bivrotha generate flags`); `FlagKey` is re-exported. Without a flags file any key compiles.
+
 ## [0.4.0] - 2026-12-18
 
 ### Added
