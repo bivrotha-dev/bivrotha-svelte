@@ -11,6 +11,7 @@ import {
 import {
   consentStore,
   flagStore,
+  lookalikeScoreStore,
   lookalikeStore,
   profileStore,
   type Readable,
@@ -27,12 +28,16 @@ export {
   type Instance,
   type LookalikeContext,
   type LookalikeOpts,
+  BivrothaError,
   type RecItem,
+  type RecItems,
   type RecommendOpts,
+  type RemovedItem,
 } from "@bivrotha/sdk";
 export {
   consentStore,
   flagStore,
+  lookalikeScoreStore,
   lookalikeStore,
   profileStore,
   type Readable,
@@ -56,6 +61,8 @@ export function bivrotha(o: FullOptions | Instance) {
     profile: (patterns?: string[]) => profileStore(i, patterns),
     recommendations: (r: RecommendOpts) => recommendationsStore(i, r),
     lookalike: (context?: LookalikeContext, o?: LookalikeOpts) => lookalikeStore(i, context, o),
+    lookalikeScore: (seed: string, o?: Parameters<Instance["lookalikeScore"]>[1]) =>
+      lookalikeScoreStore(i, seed, o),
     consent: () => consentStore(i),
     /** `page_view` per path change from `page` (`$app/stores`); turn `autocapture.pageView` off. */
     trackPageViews: (location: Location) => trackPageViews(i, location),

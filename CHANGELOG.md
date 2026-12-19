@@ -4,10 +4,13 @@ All notable changes to this SDK. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-18
+
 ### Added
 
-- `bv.lookalike(context, options)` and `lookalikeStore`: a store of the lookalike answer for the
-  current anonymous visitor, null until loaded.
+- `bv.lookalike(context, options)` / `lookalikeStore` and `bv.lookalikeScore(seed, options)` /
+  `lookalikeScoreStore`: stores of the lookalike answer and seed score, null until loaded.
+- Re-exports `BivrothaError` and the `RecItems` / `RemovedItem` types.
 
 ## [0.3.0] - 2026-12-18
 

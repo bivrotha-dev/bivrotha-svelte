@@ -27,6 +27,7 @@ npm install @bivrotha/svelte @bivrotha/sdk
 | `profileStore(instance, patterns?)`   | profile features ({} without personalization consent)         |
 | `recommendationsStore(instance, o)`   | ranked `{ id, score }[]`                                      |
 | `lookalikeStore(instance, ctx, o)`    | lookalike answer for the anonymous visitor, null until loaded |
+| `lookalikeScoreStore(instance, seed, o)` | `{ score, percentile }` against a seed, null until loaded |
 | `consentStore(instance)`              | consent status per purpose                                    |
 | `trackPageViews(instance, location)`  | `page_view` per path change; returns the unsubscriber         |
 
