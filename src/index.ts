@@ -21,6 +21,7 @@ import {
 
 export {
   type AnyEvents,
+  BivrothaError,
   createInstance,
   type EventMap,
   type FeatureMap,
@@ -28,7 +29,6 @@ export {
   type Instance,
   type LookalikeContext,
   type LookalikeOpts,
-  BivrothaError,
   type RecItem,
   type RecItems,
   type RecommendOpts,
