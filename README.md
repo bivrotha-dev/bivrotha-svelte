@@ -4,8 +4,10 @@ Svelte and SvelteKit bindings for the Bivrotha browser SDK (`@bivrotha/sdk`). Th
 Svelte store contract, so `$store` works in Svelte 4 and in Svelte 5 runes mode. No Svelte dependency.
 
 ```
-npm install @bivrotha/svelte @bivrotha/sdk
+npm install @bivrotha/sdk @bivrotha/svelte
 ```
+
+`@bivrotha/sdk` is a peer dependency: install it next to this package and keep one copy (`npm ls @bivrotha/sdk`). Formats: ESM only; source maps ship with the package. Jest needs `transformIgnorePatterns` (or `--experimental-vm-modules`) for an ESM-only package; Vitest needs nothing.
 
 ```svelte
 <script>

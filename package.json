@@ -15,11 +15,12 @@
     "test": "vitest run",
     "build": "tsc -p tsconfig.build.json"
   },
-  "dependencies": {
-    "@bivrotha/sdk": "workspace:^"
+  "peerDependencies": {
+    "@bivrotha/sdk": ">=0.4.0 <1"
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:",
+    "@bivrotha/sdk": "workspace:^",
     "happy-dom": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
