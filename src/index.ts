@@ -3,6 +3,7 @@
 import {
   createInstance,
   type FlagKey,
+  type FlagOptions,
   type FullOptions,
   type Instance,
   type LookalikeContext,
@@ -11,11 +12,17 @@ import {
 } from "@bivrotha/sdk";
 import {
   consentStore,
+  flagResultStore,
   flagStore,
+  flagValueStore,
   lookalikeScoreStore,
   lookalikeStore,
+  messagesStore,
+  preferencesStore,
+  profileResultStore,
   profileStore,
   type Readable,
+  recommendationsResultStore,
   recommendationsStore,
   trackPageViews,
 } from "@bivrotha/sdk/svelte";
@@ -27,7 +34,10 @@ export {
   type EventMap,
   type FeatureMap,
   type FlagKey,
+  type FlagOptions,
+  type FlagsDocument,
   type FullOptions,
+  type InAppMessage,
   type Instance,
   type LookalikeContext,
   type LookalikeOpts,
@@ -38,13 +48,23 @@ export {
 } from "@bivrotha/sdk";
 export {
   consentStore,
+  flagResultStore,
   flagStore,
+  flagValueStore,
   lookalikeScoreStore,
   lookalikeStore,
+  messagesStore,
+  preferencesStore,
+  profileResultStore,
   profileStore,
   type Readable,
+  type Result,
+  type ResultStatus,
+  type ResultStore,
   readable,
+  recommendationsResultStore,
   recommendationsStore,
+  resultStore,
   trackPageViews,
 } from "@bivrotha/sdk/svelte";
 
@@ -60,7 +80,23 @@ export function bivrotha(o: FullOptions | Instance) {
   return {
     instance: i,
     flag: (key: FlagKey, fallback?: string): Readable<string> => flagStore(i, key, fallback),
+    /** `{ data, status, error }` form of `flag`. */
+    flagResult: (key: FlagKey, fallback?: string) => flagResultStore(i, key, fallback),
+    /** Typed flag value (boolean, number, string or JSON); `fallback` until known and without consent. */
+    flagValue: <T>(key: string, fallback: T, o?: FlagOptions): Readable<T> => {
+      const store = flagValueStore<T>(i, key, fallback, o);
+      return { subscribe: (run) => store.subscribe((r) => run(r.data)) };
+    },
+    /** Typed flag value as `{ data, status, error }`; `data` is `fallback` until `ready`. */
+    flagValueResult: <T>(key: string, fallback: T, o?: FlagOptions) =>
+      flagValueStore<T>(i, key, fallback, o),
     profile: (patterns?: string[]) => profileStore(i, patterns),
+    profileResult: (patterns?: string[]) => profileResultStore(i, patterns),
+    recommendationsResult: (r: RecommendOpts) => recommendationsResultStore(i, r),
+    /** In-app messages as `{ data, status, error }`; `markRead(ids)` writes then reads again. */
+    messages: (o?: { limit?: number }) => messagesStore(i, o),
+    /** Stated preferences as `{ data, status, error }`; `set`, `clear`, `notInterested`, `hideBrand`. */
+    preferences: () => preferencesStore(i),
     recommendations: (r: RecommendOpts) => recommendationsStore(i, r),
     lookalike: (context?: LookalikeContext, o?: LookalikeOpts) => lookalikeStore(i, context, o),
     lookalikeScore: (seed: string, o?: Parameters<Instance["lookalikeScore"]>[1]) =>

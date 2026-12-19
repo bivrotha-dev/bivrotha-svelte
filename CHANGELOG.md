@@ -6,6 +6,12 @@ All notable changes to this SDK. Format: [Keep a Changelog](https://keepachangel
 
 ### Added
 
+- `bivrotha(...)` gains `flagResult`, `flagValue` (typed value), `flagValueResult`, `profileResult`,
+  `recommendationsResult`, `messages` (`markRead`) and `preferences` (`set`, `clear`,
+  `notInterested`, `hideBrand`): stores of `{ data, status, error }` with `refresh()`. Exports
+  `resultStore`, `flagResultStore`, `flagValueStore`, `messagesStore`, `preferencesStore` and the
+  types `Result`, `ResultStatus`, `ResultStore`.
+
 - `bivrotha(...).flag(key)` checks its key against `Register["flags"]` of `@bivrotha/sdk`
   (`bivrotha generate flags`); `FlagKey` is re-exported. Without a flags file any key compiles.
 
