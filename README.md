@@ -34,3 +34,5 @@ npm install @bivrotha/sdk @bivrotha/svelte
 | `trackPageViews(instance, location)`     | `page_view` per path change; returns the unsubscriber         |
 
 On the server the instance is inert. See the SDK's `docs/frameworks.md`.
+
+Found a problem with this package or its docs? [Open an issue](https://github.com/bivrotha-dev/bivrotha-svelte/issues/new?template=sdk.yml).
