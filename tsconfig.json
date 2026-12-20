@@ -18,5 +18,5 @@
       "@bivrotha/sdk/vue": ["../js/src/vue/index.ts"]
     }
   },
-  "include": ["src", "test", "../js/test/register/node.d.ts"]
+  "include": ["src", "test"]
 }
