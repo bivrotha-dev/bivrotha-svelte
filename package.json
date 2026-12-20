@@ -2,27 +2,39 @@
   "name": "@bivrotha/svelte",
   "version": "0.4.0",
   "description": "Svelte and SvelteKit bindings for the Bivrotha browser SDK: flag, profile, recommendations and consent stores, page-view tracking",
-  "repository": { "type": "git", "url": "git+https://github.com/bivrotha-dev/bivrotha-svelte.git" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bivrotha-dev/bivrotha-svelte.git"
+  },
   "license": "Apache-2.0",
   "type": "module",
   "sideEffects": false,
   "types": "./dist/index.d.ts",
-  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
-  "files": ["dist", "CHANGELOG.md"],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
   "scripts": {
     "typecheck": "tsc --noEmit -p .",
     "lint": "biome ci .",
     "test": "vitest run",
-    "build": "tsc -p tsconfig.build.json"
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build"
   },
   "peerDependencies": {
     "@bivrotha/sdk": ">=0.4.0 <1"
   },
   "devDependencies": {
-    "@biomejs/biome": "catalog:",
-    "@bivrotha/sdk": "workspace:^",
-    "happy-dom": "catalog:",
-    "typescript": "catalog:",
-    "vitest": "catalog:"
+    "@biomejs/biome": "2.6.9",
+    "@bivrotha/sdk": "github:bivrotha-dev/bivrotha-js#937d038e773a9990efaaee0a9cae1632fce2e80f",
+    "happy-dom": "21.0.4",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
   }
 }
