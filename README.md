@@ -16,16 +16,15 @@ npm install @bivrotha/sdk @bivrotha/svelte
   import { bivrotha } from "@bivrotha/svelte";
 
   const bv = bivrotha({ propertyKey: "bvp_…", consent: "MyCmp" });
-  const checkout = bv.flag("checkout"); // "control" until known
+  const profile = bv.profile(["intent"]); // {} until known
   if (browser) bv.trackPageViews(page); // with autocapture.pageView off
 </script>
-{#if $checkout === "b"}<NewCheckout />{:else}<Checkout />{/if}
+{$profile.intent}
 ```
 
 | Export                                   | Returns                                                       |
 | ---------------------------------------- | ------------------------------------------------------------- |
-| `bivrotha(options \| instance)`          | `{ instance, flag, profile, recommendations, consent, … }`    |
-| `flagStore(instance, key, fallback?)`    | variant store, live with `pollMs`                             |
+| `bivrotha(options \| instance)`          | `{ instance, profile, recommendations, consent, … }`    |
 | `profileStore(instance, patterns?)`      | profile features ({} without personalization consent)         |
 | `recommendationsStore(instance, o)`      | ranked `{ id, score }[]`                                      |
 | `lookalikeStore(instance, ctx, o)`       | lookalike answer for the anonymous visitor, null until loaded |

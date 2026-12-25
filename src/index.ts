@@ -1,9 +1,7 @@
 // @bivrotha/svelte: Svelte and SvelteKit bindings (WEB-11). The stores follow the Svelte store
-// contract, so `$flag` works in Svelte 4 and in Svelte 5 runes mode, with no Svelte dependency.
+// contract, so `$profile` works in Svelte 4 and in Svelte 5 runes mode, with no Svelte dependency.
 import {
   createInstance,
-  type FlagKey,
-  type FlagOptions,
   type FullOptions,
   type Instance,
   type LookalikeContext,
@@ -12,9 +10,6 @@ import {
 } from "@bivrotha/sdk";
 import {
   consentStore,
-  flagResultStore,
-  flagStore,
-  flagValueStore,
   lookalikeScoreStore,
   lookalikeStore,
   messagesStore,
@@ -33,9 +28,6 @@ export {
   createInstance,
   type EventMap,
   type FeatureMap,
-  type FlagKey,
-  type FlagOptions,
-  type FlagsDocument,
   type FullOptions,
   type InAppMessage,
   type Instance,
@@ -48,9 +40,6 @@ export {
 } from "@bivrotha/sdk";
 export {
   consentStore,
-  flagResultStore,
-  flagStore,
-  flagValueStore,
   lookalikeScoreStore,
   lookalikeStore,
   messagesStore,
@@ -72,24 +61,13 @@ type Location = Parameters<typeof trackPageViews>[1];
 
 /**
  * One instance and its stores: `const bv = bivrotha({ propertyKey, consent })` (or pass an
- * instance you made), then `const checkout = bv.flag("checkout")` and `$checkout` in markup.
+ * instance you made), then `const profile = bv.profile()` and `$profile` in markup.
  * Create it in the browser (`onMount` or a `browser` guard); on the server it is inert.
  */
 export function bivrotha(o: FullOptions | Instance) {
   const i = "track" in o ? (o as Instance) : createInstance(o as FullOptions);
   return {
     instance: i,
-    flag: (key: FlagKey, fallback?: string): Readable<string> => flagStore(i, key, fallback),
-    /** `{ data, status, error }` form of `flag`. */
-    flagResult: (key: FlagKey, fallback?: string) => flagResultStore(i, key, fallback),
-    /** Typed flag value (boolean, number, string or JSON); `fallback` until known and without consent. */
-    flagValue: <T>(key: string, fallback: T, o?: FlagOptions): Readable<T> => {
-      const store = flagValueStore<T>(i, key, fallback, o);
-      return { subscribe: (run) => store.subscribe((r) => run(r.data)) };
-    },
-    /** Typed flag value as `{ data, status, error }`; `data` is `fallback` until `ready`. */
-    flagValueResult: <T>(key: string, fallback: T, o?: FlagOptions) =>
-      flagValueStore<T>(i, key, fallback, o),
     profile: (patterns?: string[]) => profileStore(i, patterns),
     profileResult: (patterns?: string[]) => profileResultStore(i, patterns),
     recommendationsResult: (r: RecommendOpts) => recommendationsResultStore(i, r),
