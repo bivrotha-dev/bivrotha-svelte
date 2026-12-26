@@ -15,7 +15,6 @@ import {
   preferencesStore,
   profileResultStore,
   profileStore,
-  type Readable,
   recommendationsResultStore,
   recommendationsStore,
   trackPageViews,
