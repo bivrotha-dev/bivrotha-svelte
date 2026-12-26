@@ -12,7 +12,6 @@ import {
   consentStore,
   lookalikeScoreStore,
   lookalikeStore,
-  messagesStore,
   preferencesStore,
   profileResultStore,
   profileStore,
@@ -29,7 +28,6 @@ export {
   type EventMap,
   type FeatureMap,
   type FullOptions,
-  type InAppMessage,
   type Instance,
   type LookalikeContext,
   type LookalikeOpts,
@@ -42,7 +40,6 @@ export {
   consentStore,
   lookalikeScoreStore,
   lookalikeStore,
-  messagesStore,
   preferencesStore,
   profileResultStore,
   profileStore,
@@ -71,8 +68,6 @@ export function bivrotha(o: FullOptions | Instance) {
     profile: (patterns?: string[]) => profileStore(i, patterns),
     profileResult: (patterns?: string[]) => profileResultStore(i, patterns),
     recommendationsResult: (r: RecommendOpts) => recommendationsResultStore(i, r),
-    /** In-app messages as `{ data, status, error }`; `markRead(ids)` writes then reads again. */
-    messages: (o?: { limit?: number }) => messagesStore(i, o),
     /** Stated preferences as `{ data, status, error }`; `set`, `clear`, `notInterested`, `hideBrand`. */
     preferences: () => preferencesStore(i),
     recommendations: (r: RecommendOpts) => recommendationsStore(i, r),
